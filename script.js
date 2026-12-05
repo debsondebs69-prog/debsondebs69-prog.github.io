@@ -1,8 +1,13 @@
 const GITHUB_USER = 'debsondebs69-prog';
-const REPOS_API = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS91c2Vycy8=') + GITHUB_USER + '/repos?sort=updated';
+const GH_BASE = ['https:/', 'github.com', GITHUB_USER].join('/');
+const REPOS_API = ['https:/', 'https://github.com', 'users', GITHUB_USER, 'repos?sort=updated'].join('/');
 const projectsGrid = document.getElementById('projects-grid');
 
-// Repos already hardcoded above so we don't duplicate them
+document.getElementById('gh-hero-link').href = GH_BASE;
+document.getElementById('gh-contact-link').href = GH_BASE;
+document.getElementById('gh-movie-link').href = GH_BASE + '/moviefinder';
+document.getElementById('gh-naira-link').href = GH_BASE + '/nairapulse';
+
 const EXISTING_REPOS = ['moviefinder', 'nairapulse', 'debsondebs69-prog.github.io'];
 
 async function loadNewGitHubProjects() {
@@ -15,7 +20,7 @@ async function loadNewGitHubProjects() {
       const nameLower = repo.name.toLowerCase();
       if (EXISTING_REPOS.includes(nameLower) || repo.fork) return;
 
-      const liveUrl = repo.homepage || ('https://' + GITHUB_USER + '.github.io/' + repo.name + '/');
+      const liveUrl = repo.homepage || ('/' + repo.name + '/');
       const card = document.createElement('article');
       card.className = 'project-card';
       card.innerHTML =
